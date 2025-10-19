@@ -1,0 +1,7 @@
+{
+  "grade": "11",
+  "unitMap": {
+    "1": { "generatorKey": "percentages" },
+    "2": { "generatorKey": "simultaneous" }
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "grade": "10",
+  "unitMap": {
+    "1": { "generatorKey": "ratio" },
+    "2": { "generatorKey": "percentages" },
+    "3": { "generatorKey": "angles" },
+    "4": { "generatorKey": "simultaneous", "constraints": { "solutionRange": [-8, 8], "coeffRange": [-7, 7] } }
+  }
+}

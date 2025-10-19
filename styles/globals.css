@@ -1,26 +1,86 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0f172a;
+  --panel: #111827;
+  --text: #e5e7eb;
+  --muted: #9ca3af;
+  --accent: #22c55e;
+  --card: #0b1220;
+  --border: #1f2937;
 }
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+* { box-sizing: border-box; }
+html, body, #__next { height: 100%; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: radial-gradient(1250px 600px at 10% 0%, #0b1020 0, #030711 45%, #000 100%);
+  color: var(--text);
+  font-family: Inter, "Noto Sans Sinhala", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+}
+.container { max-width: 980px; margin: 0 auto; padding: 24px; }
+h1 { margin: 0 0 8px; }
+.subtitle { color: var(--muted); margin: 0 0 24px; }
+
+.panel {
+  background: rgba(17, 24, 39, 0.7);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+  align-items: end;
+  margin-bottom: 24px;
+}
+.field { display: flex; flex-direction: column; gap: 8px; }
+label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
+select, input, button {
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; color: var(--text); background: var(--card);
+}
+button.primary {
+  grid-column: span 5;
+  background: linear-gradient(90deg, #22c55e, #10b981);
+  border: none; color: #001b0a; font-weight: 700; cursor: pointer;
+}
+.error { color: #fda4af; grid-column: span 5; }
+
+.results { display: grid; gap: 16px; }
+
+.card {
+  border: 1px solid var(--border); border-radius: 12px; padding: 16px; background: rgba(10, 14, 25, 0.8);
+}
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.q-title { font-weight: 700; }
+.q-marks { color: var(--muted); }
+.prompt {
+  background: transparent; border: none; color: var(--text); white-space: pre-wrap; margin: 8px 0 12px;
+}
+.actions { display: flex; gap: 8px; margin-bottom: 8px; }
+.answer { padding: 8px 10px; background: rgba(34, 197, 94, .12); border: 1px solid rgba(34, 197, 94, .35); border-radius: 6px; margin-bottom: 8px; }
+.steps { margin: 0; padding-left: 20px; }
+.tags { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+.tag { font-size: 12px; color: var(--muted); background: rgba(255,255,255,.05); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); }
+
+
+/* ... keep your previous CSS ... */
+
+.panel.panel--tight {
+  grid-template-columns: repeat(6, 1fr);
+}
+.field--wide { grid-column: span 3; }
+.primary--wide { grid-column: span 6; }
+.error--full { grid-column: span 6; }
+
+.toggle-row {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.info-row {
+  display: flex;
+  gap: 16px;
+  color: var(--muted);
+  margin-bottom: 10px;
 }
